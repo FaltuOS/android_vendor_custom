@@ -8,7 +8,7 @@ else
 endif
 
 PRODUCT_PACKAGES += \
-    bootanimation_pixelos
+    bootanimation_faltu
 
 # Call Recording
 TARGET_CALL_RECORDING_SUPPORTED ?= true
