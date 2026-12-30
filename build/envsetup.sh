@@ -29,7 +29,7 @@ function brunch()
 {
     breakfast $*
     if [ $? -eq 0 ]; then
-        mka pixelos
+        mka faltu
     else
         echo "No such item in brunch menu. Try 'breakfast'"
         return 1
