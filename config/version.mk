@@ -1,5 +1,8 @@
 CUSTOM_PLATFORM_VERSION := 17.2
 
+# The version people see in Settings, raise it for every release
+FALTU_VERSION := 1.0
+
 CUSTOM_VERSION := $(CUSTOM_BUILD)-$(CUSTOM_PLATFORM_VERSION)
 CUSTOM_VERSION_PROP := seventeen
 
@@ -9,6 +12,7 @@ CUSTOM_VERSION_PROP := seventeen
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.custom.build.date={CUSTOM_BUILD_DATE} \
     ro.custom.device=$(CUSTOM_BUILD) \
+    ro.custom.faltu_version=$(FALTU_VERSION) \
     ro.custom.version=FaltuOS_$(CUSTOM_VERSION)-{CUSTOM_BUILD_DATE} \
     net.pixelos.version=$(CUSTOM_VERSION_PROP)
 
