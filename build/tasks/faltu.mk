@@ -26,7 +26,7 @@ faltu: $(INTERNAL_OTA_PACKAGE_TARGET) $(DEFAULT_GOAL)
 	$(hide) _cdate=$$(date -u -d @$$(cat $(BUILD_DATETIME_FILE)) +%Y%m%d-%H%M); \
 		_pkg="$(PRODUCT_OUT)/FaltuOS_$(CUSTOM_VERSION)-$${_cdate}.zip"; \
 		rm -f "$(PRODUCT_OUT)"/FaltuOS_$(CUSTOM_VERSION)-*.zip "$(PRODUCT_OUT)"/FaltuOS_$(CUSTOM_VERSION)-*.zip.md5sum; \
-		ln -f $(INTERNAL_OTA_PACKAGE_TARGET) "$$_pkg"; \
+		mv -f $(INTERNAL_OTA_PACKAGE_TARGET) "$$_pkg"; \
 		$(MD5) "$$_pkg" | sed "s|$(PRODUCT_OUT)/||" > "$${_pkg}.md5sum"; \
 		bash vendor/custom/build/tools/faltu_banner.sh "$(FALTU_BANNER_STYLE)" "$$_pkg" \
 			"$(CUSTOM_BUILD)" "$(CUSTOM_PLATFORM_VERSION)" "$(PLATFORM_VERSION)" \
