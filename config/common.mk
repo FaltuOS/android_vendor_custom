@@ -97,3 +97,6 @@ SOONG_CONFIG_lineageGlobalVars += \
 
 # Soong bool variables
 SOONG_CONFIG_lineageGlobalVars_spoof_first_api_level_32 := $(SPOOF_FIRST_API_LEVEL_32)
+
+# Features of FALTU OS whose source isn't public. Everything builds without them too.
+$(call soong_config_set,faltu,private_island,$(if $(wildcard packages/apps/FaltuIsland/Android.bp),true,false))
