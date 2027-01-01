@@ -16,6 +16,14 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.custom.version=FaltuOS_$(CUSTOM_VERSION)-{CUSTOM_BUILD_DATE} \
     net.pixelos.version=$(CUSTOM_VERSION_PROP)
 
+# The name that About phone shows as the maintainer of the device. Every build can have one.
+# Set it in custom_<device>.mk of the device tree, above the line that inherits vendor/custom:
+#   FALTU_MAINTAINER := Your Name
+ifneq ($(strip $(FALTU_MAINTAINER)),)
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.custom.maintainer=$(subst $(subst ,, ),_,$(strip $(FALTU_MAINTAINER)))
+endif
+
 # Updater
 ifeq ($(IS_OFFICIAL),true)
     PRODUCT_PRODUCT_PROPERTIES += \
